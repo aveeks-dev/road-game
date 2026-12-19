@@ -28,6 +28,17 @@ function updateStops() {
   });
   el('stops').replaceChildren(...controls);
 }
+function showLegs(id, result, cities, matrix) {
+  const rows = result.path.slice(1).map((destination, index) => {
+    const origin = result.path[index];
+    const row = document.createElement('tr');
+    for (const value of [cities[origin].code,cities[destination].code,format.format(matrix[origin][destination]/1.609344)]) {
+      row.insertCell().textContent = value;
+    }
+    return row;
+  });
+  el(id).replaceChildren(...rows);
+}
 function update() {
   const startingTeam = teams.find(team => team.code === home.value);
   const cities = [startingTeam,...teams.filter(team => team !== startingTeam && state.has(team.code))];
@@ -35,6 +46,9 @@ function update() {
     comparison = null;
     el('summary').textContent = 'Select at least one visiting arena.';
     el('exact').textContent = el('greedy').textContent = '—';
+    document.querySelectorAll('.legs').forEach(details => { details.hidden = true; });
+    el('exact-legs').replaceChildren();
+    el('greedy-legs').replaceChildren();
     draw();
     return;
   }
@@ -53,6 +67,9 @@ function update() {
   const sequence = result => result.path.map(index => cities[index].code).join(' → ');
   el('exact').textContent = sequence(exact);
   el('greedy').textContent = sequence(baseline);
+  showLegs('exact-legs',exact,cities,matrix);
+  showLegs('greedy-legs',baseline,cities,matrix);
+  document.querySelectorAll('.legs').forEach(details => { details.hidden = false; });
   draw();
 }
 
