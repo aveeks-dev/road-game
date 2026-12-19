@@ -1,6 +1,6 @@
 # Road Game
 
-Road Game is a basketball travel lab. Select a starting arena and up to 13 visiting arenas, then compare the nearest-neighbor strategy with the shortest trip under the same assumptions. The schematic map, route sequences, and leg-by-leg mileage show where their choices diverge.
+Road Game is a basketball travel lab. Select a starting arena and up to 13 visiting arenas, then compare the nearest-neighbor strategy with the shortest trip under the same assumptions. The URL preserves the starting arena, stops, and return setting so trips can be shared. The schematic map, route sequences, and leg-by-leg mileage show where their choices diverge.
 
 [Try Road Game](https://aveeks-dev.github.io/website/road-game/)
 

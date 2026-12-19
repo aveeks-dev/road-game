@@ -11,6 +11,23 @@ let comparison;
 
 home.replaceChildren(...teams.map(team => new Option(team.name,team.code)));
 
+const params = new URLSearchParams(location.search);
+const knownCodes = new Set(teams.map(team => team.code));
+if (knownCodes.has(params.get('start'))) home.value = params.get('start');
+if (params.has('stops')) {
+  state.clear();
+  params.get('stops').split(',').filter(code => knownCodes.has(code)).forEach(code => state.add(code));
+}
+el('return').checked = params.get('return') !== '0';
+
+function saveTrip() {
+  const url = new URL(location.href);
+  url.searchParams.set('start', home.value);
+  url.searchParams.set('stops', teams.filter(team => state.has(team.code)).map(team => team.code).join(','));
+  url.searchParams.set('return', el('return').checked ? '1' : '0');
+  if (url.href !== location.href) history.replaceState(null, '', url);
+}
+
 function updateStops() {
   const controls = teams.filter(team => team.code !== home.value).map(team => {
     const label = document.createElement('label');
@@ -40,6 +57,7 @@ function showLegs(id, result, cities, matrix) {
   el(id).replaceChildren(...rows);
 }
 function update() {
+  saveTrip();
   const startingTeam = teams.find(team => team.code === home.value);
   const cities = [startingTeam,...teams.filter(team => team !== startingTeam && state.has(team.code))];
   if (cities.length < 2) {
